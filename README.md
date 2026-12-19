@@ -8,7 +8,7 @@ This repository holds every dataset and every SQL statement used in the interact
 
 | Folder | What is in it |
 | --- | --- |
-| `data/` | The nine datasets as CSV files, with sources and licences in `data/README.md` |
+| `data/` | The nine datasets as CSV files, with the source, link and licence of each one in `data/README.md` |
 | `schema/` | `sqlite.sql` creates the tables, and `load.py` builds a ready-to-use database from the CSV files |
 | `sql/` | All the SQL, one file per lesson |
 
@@ -59,4 +59,4 @@ Queries that the course builds from your clicks (the Join explorer and the Playg
 
 Ronald Bradford. [ronaldbradford.com](https://ronaldbradford.com) · [LinkedIn](https://linkedin.com/in/ronaldbradford) · [Kanangra I/O](https://kanangra.io)
 
-The code and SQL in this repository are examples for learning. Each dataset keeps the licence of its original source, listed in `data/README.md`.
+The code and SQL in this repository are examples for learning. Each dataset keeps the licence of its original source. The sources, links and licences are listed in [`data/README.md`](data/README.md#sources-and-licences).
