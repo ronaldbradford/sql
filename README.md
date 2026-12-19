@@ -8,7 +8,7 @@ This repository holds every dataset and every SQL statement used in the interact
 
 | Folder | What is in it |
 | --- | --- |
-| `data/` | The eight datasets as CSV files, with sources and licences in `data/README.md` |
+| `data/` | The nine datasets as CSV files, with sources and licences in `data/README.md` |
 | `schema/` | `sqlite.sql` creates the tables, and `load.py` builds a ready-to-use database from the CSV files |
 | `sql/` | All the SQL, one file per lesson |
 

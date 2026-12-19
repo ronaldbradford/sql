@@ -149,6 +149,38 @@ WHERE region IS NULL;
 -- Solution:
 SELECT name, iso3 FROM countries WHERE sub_region = 'Australia and New Zealand';
 
+-- === cities ===
+
+-- Step 1: Text goes in single quotes. Chart longitude against latitude and the 313 Australian cities draw a rough map.
+SELECT name, admin1_code, population, latitude, longitude
+FROM cities
+WHERE country = 'AU';
+
+-- Step 2: Numbers need no quotes. These are the cities of more than five million people.
+SELECT name, country, population
+FROM cities
+WHERE population > 5000000;
+
+-- Step 3: IN tests against a list. BETWEEN is inclusive at both ends. AND needs both conditions.
+SELECT name, country, population
+FROM cities
+WHERE country IN ('AU', 'NZ')
+  AND population BETWEEN 100000 AND 300000;
+
+-- Step 4: PPLC is the GeoNames code for a national capital. Chart longitude against latitude for a map of the world capitals.
+SELECT name, country, population, latitude, longitude
+FROM cities
+WHERE feature_code = 'PPLC';
+
+-- Step 5: IS NULL finds the cities with no region code, such as city states.
+SELECT name, country, population
+FROM cities
+WHERE admin1_code IS NULL;
+
+-- Challenge: Find the cities in Japan (country = JP) with more than 1,000,000 people. Show name and population.
+-- Solution:
+SELECT name, population FROM cities WHERE country = 'JP' AND population > 1000000;
+
 -- === airports / Australia ===
 
 -- Step 1: Two conditions joined with AND: both must be true. Text goes in single quotes. Chart longitude against latitude and the airports draw a rough map.

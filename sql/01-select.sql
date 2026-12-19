@@ -112,6 +112,28 @@ FROM countries;
 -- Solution:
 SELECT name, LOWER(iso3) AS code FROM countries;
 
+-- === cities ===
+
+-- Step 1: Every city with all ten columns. There are 34,298 rows, so the result shows only the first ones. feature_code PPLC marks a national capital.
+SELECT *
+FROM cities;
+
+-- Step 2: Three of the ten columns. country holds the two-letter ISO code, which is also iso2 in the Country codes table.
+SELECT name, country, population
+FROM cities;
+
+-- Step 3: Each country code once. 244 countries and territories have at least one city of 15,000 people.
+SELECT DISTINCT country
+FROM cities;
+
+-- Step 4: The || operator joins text and AS names the result. Each row becomes a label like Brisbane, AU.
+SELECT name || ', ' || country AS place, population
+FROM cities;
+
+-- Challenge: Show each city name and its population in thousands, called population_k. Use population / 1000.
+-- Solution:
+SELECT name, population / 1000 AS population_k FROM cities;
+
 -- === airports / Australia ===
 
 -- Step 1: This table holds airports from several countries, so a WHERE clause keeps just Australia (you will meet WHERE properly in lesson 2). The star means every column.
