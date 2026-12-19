@@ -71,6 +71,19 @@ CREATE TABLE countries (
   longitude REAL
 );
 
+CREATE TABLE cities (
+  geonameid INTEGER PRIMARY KEY,
+  name TEXT,
+  country TEXT,
+  admin1_code TEXT,
+  feature_code TEXT,
+  population INTEGER,
+  elevation_m INTEGER,
+  timezone TEXT,
+  latitude REAL,
+  longitude REAL
+);
+
 CREATE TABLE gapminder (
   country TEXT,
   year INTEGER,

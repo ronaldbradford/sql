@@ -149,6 +149,35 @@ LIMIT 10 OFFSET 10;
 -- Solution:
 SELECT name, iso3 FROM countries ORDER BY iso3 DESC LIMIT 5;
 
+-- === cities ===
+
+-- Step 1: DESC is high to low, so the biggest cities come first. ASC (the default) is low to high.
+SELECT name, country, population
+FROM cities
+ORDER BY population DESC;
+
+-- Step 2: A top-10 list. Now the order matters because LIMIT keeps the first rows.
+SELECT name, country, population
+FROM cities
+ORDER BY population DESC
+LIMIT 10;
+
+-- Step 3: Sort by several columns. Ties in the first column are broken by the second, so each country lists its biggest city first.
+SELECT name, country, population
+FROM cities
+ORDER BY country ASC, population DESC
+LIMIT 12;
+
+-- Step 4: OFFSET skips rows first. This is page 2 of the top-10 list.
+SELECT name, country, population
+FROM cities
+ORDER BY population DESC
+LIMIT 10 OFFSET 10;
+
+-- Challenge: Find the 5 cities at the highest elevation_m. Show name and elevation_m, highest first.
+-- Solution:
+SELECT name, elevation_m FROM cities ORDER BY elevation_m DESC LIMIT 5;
+
 -- === airports / Australia ===
 
 -- Step 1: Sorted by state, then by name within each state.

@@ -158,6 +158,37 @@ LIMIT 8;
 -- Solution:
 SELECT region, COUNT(*) AS countries FROM countries GROUP BY region HAVING COUNT(*) >= 50 ORDER BY countries DESC;
 
+-- === cities ===
+
+-- Step 1: COUNT(*) counts rows: 34,298 cities with at least 15,000 people.
+SELECT COUNT(*) AS cities
+FROM cities;
+
+-- Step 2: Aggregates summarise the whole table when there is no GROUP BY.
+SELECT COUNT(*) AS cities,
+       ROUND(AVG(population)) AS avg_population,
+       MIN(population) AS smallest,
+       MAX(population) AS largest
+FROM cities;
+
+-- Step 3: One row per country, with the countries that have the most cities first.
+SELECT country, COUNT(*) AS cities
+FROM cities
+GROUP BY country
+ORDER BY cities DESC
+LIMIT 10;
+
+-- Step 4: SUM adds up the population of every city in each country.
+SELECT country, SUM(population) AS people_in_cities
+FROM cities
+GROUP BY country
+ORDER BY people_in_cities DESC
+LIMIT 10;
+
+-- Challenge: Count the cities in each US state. Use only rows where country is US and group by admin1_code (the state). Show admin1_code and cities.
+-- Solution:
+SELECT admin1_code, COUNT(*) AS cities FROM cities WHERE country = 'US' GROUP BY admin1_code;
+
 -- === airports / Australia ===
 
 -- Step 1: How many rows match. With no GROUP BY the whole filtered table is one group.
